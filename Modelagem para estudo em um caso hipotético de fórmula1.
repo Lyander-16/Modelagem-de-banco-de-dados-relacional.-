@@ -1,0 +1,192 @@
+create database db_formula_1;
+use db_formula_1;
+
+/* CRIAÇÃO DAS TABELAS */
+create table tb_equipes(
+sigla_equipe varchar (10) not null primary key,
+nome varchar (50) not null,
+cod_pais int not null );
+
+create table pilotos(
+num_piloto int not null primary key,
+nome varchar (50) not null,
+cod_pais int not null,
+sigla_equipe varchar (10) not null );
+
+create table participantes(
+sigla_gp varchar (10) not null,
+num_piloto int not null,
+posicao_largada int not null,
+primary key (sigla_gp, num_piloto));
+
+create table paises(
+cod_pais int not null primary key,
+nome varchar (50) not null );
+
+create table corridas(
+sigla_gp varchar (10) not null primary key,
+nome_gp varchar (20) not null,
+cod_pais int not null,
+qtd_voltas int not null );
+
+/* QUESTÃO 1: INSIRA NO MÍNIMO 5 PILOTOS DO BRASIL, 3 DA ITÁLIA E 2 DA FRANÇA */
+/* QUESTÃO 2: POPULE AS TABELAS */
+insert into pilotos values ('1','Mbappe','33','Ss');
+insert into pilotos values ('2','Zidane','33','MC');
+insert into pilotos values ('3','Baggio','39','AT');
+insert into pilotos values ('4','Maldini','39','RBLL');
+insert into pilotos values ('5','Verrati','39','FR');
+insert into pilotos values ('6','Ayrton Senna','55','Ss');
+insert into pilotos values ('7','Neymar','55','MC');
+insert into pilotos values ('8','Jumiro','55','AT');
+insert into pilotos values ('9','Lybagre','55','RBLL');
+insert into pilotos values ('10','Richard','55','FR');
+
+insert into tb_equipes values ('FR','FERRARI','55');
+insert into tb_equipes values ('MC','Mc Laren','55');
+insert into tb_equipes values ('RBLL','Red Bull','33');
+insert into tb_equipes values ('AT','Aston MARTIN','39');
+insert into tb_equipes values ('Ss','Stake','55');
+
+/*paises da corrida */
+insert into paises values ('55','Brasil');
+insert into paises values ('33','França');
+insert into paises values ('39','Italia');
+
+insert into corridas values ('INTE','Interlagos','55','71');
+insert into corridas values ('MONA','Monaco','33','78');
+insert into corridas values ('LeM','Le Mans','39','190');
+
+insert into participantes values ('INTE','1','1');
+insert into participantes values  ('INTE','2','2');
+insert into participantes values ('INTE','3','3');
+insert into participantes values  ('INTE','4','4');
+insert into participantes values  ('INTE','5','5');
+insert into participantes values  ('INTE','6','6');
+insert into participantes values  ('INTE','7','7');
+insert into participantes values  ('INTE','8','8');
+insert into participantes values  ('INTE','9','9');
+insert into participantes values  ('INTE','10','10');
+
+insert into participantes values ('MONA','10','1');
+insert into participantes values  ('MONA','9','2');
+insert into participantes values ('MONA','8','3');
+insert into participantes values  ('MONA','7','4');
+insert into participantes values  ('MONA','6','5');
+insert into participantes values  ('MONA','5','6');
+insert into participantes values  ('MONA','4','7');
+insert into participantes values  ('MONA','3','8');
+insert into participantes values  ('MONA','2','9');
+insert into participantes values  ('MONA','1','10');
+
+insert into participantes values ('LeM','6','1');
+insert into participantes values  ('LeM','4','2');
+insert into participantes values ('LeM','10','3');
+insert into participantes values  ('LeM','8','4');
+insert into participantes values  ('LeM','2','5');
+insert into participantes values  ('LeM','3','6');
+insert into participantes values  ('LeM','1','7');
+insert into participantes values  ('LeM','9','8');
+insert into participantes values  ('LeM','7','9');
+insert into participantes values  ('LeM','5','10');
+
+alter table pilotos add foreign key (cod_pais) references paises (cod_pais);
+alter table pilotos add foreign key (sigla_equipe) references tb_equipes (sigla_equipe);
+alter table participantes add foreign key (sigla_gp) references corridas (sigla_gp);
+alter table participantes add foreign key (num_piloto) references pilotos (num_piloto);
+alter table corridas add foreign key (cod_pais) references paises (cod_pais);
+
+/* QUESTÃO 3: LISTE O NOME DOS PAÍSES QUE COMEÇAM COM A LETRA B E TERMINAM COM A LETRA L */
+select nome
+from paises
+where nome like 'B%' '%L';
+
+/* QUESTÃO 4: LISTE O NOME DOS PILOTOS QUE SÃO DOS PAÍSES BRASIL, ITALIA E FRANÇA */
+select nome, cod_pais
+from pilotos;
+
+/* QUESTÃO 5: LISTE O NOME DOS PILOTOS */
+select nome
+from pilotos;
+
+/* QUESTÃO 6: LISTE O NOME DOS GP E A QUANTIDADE DE VOLTAS */
+select nome_gp as 'Nome do gp' , qtd_voltas as 'Quantidade de voltas'
+from corridas;
+
+/* QUESTÃO 7: LISTE O NOME DOS PILOTOS E SEUS PAÍSES */ 
+select pilotos.nome, paises.nome
+from pilotos join paises
+on pilotos.cod_pais = paises.cod_pais;
+
+/* QUESTÃO 8: INSIRA O ATRIBUTO SALARIO NA TABELA PILOTO */
+alter table pilotos
+add column salario decimal (10,2);
+
+/* QUESTÃO 9: POPULE O ATRIBUTO SALÁRIO DA TABELA PILOTO */
+update pilotos
+set salario = 80000.00
+where num_piloto = 1;
+
+update pilotos
+set salario = 90000.90
+where num_piloto = 2;
+
+update pilotos
+set salario = 150000.70
+where num_piloto = 3;
+
+update pilotos
+set salario = 110000.00
+where num_piloto = 4;
+
+update pilotos
+set salario = 190000.00
+where num_piloto = 5;
+
+update pilotos
+set salario = 90000.00
+where num_piloto = 6;
+
+update pilotos
+set salario = 85000.00
+where num_piloto = 7;
+
+update pilotos
+set salario = 115000.00
+where num_piloto = 8;
+
+update pilotos
+set salario = 93500.00
+where num_piloto = 9;
+
+update pilotos
+set salario = 105000.00
+where num_piloto = 10;
+
+/* QUESTÃO 10: LISTE O NOME DOS PILOTOS QUE GANHAM ENTRE 70 E 100 MIL */
+select *
+from pilotos 
+where salario > 70000.00 and salario < 100000.00;
+
+/* QUESTÃO 11: RETORNE PARA CADA COD_PAIS A MÉDIA SALARIAL DOS EMPREGADOS */
+select avg(salario)
+as 'media salarial brasil'
+from pilotos
+where cod_pais = '55';
+
+select avg(salario)
+as 'media salarial frança'
+from pilotos
+where cod_pais = '33';
+
+select avg(salario)
+as 'media salarial italia'
+from pilotos
+where cod_pais = '39';
+
+/* QUESTÃO 12: EXIBA TODOS OS DIFERENTES VALORES DOS SALARIOS CONTIDOS NA TABELA PILOTOS ORDENADOS EM ORDEM CRESCENTE */
+select nome, salario
+from pilotos 
+order by salario asc;
+
+/*LYANDER GUSTAVO*/
